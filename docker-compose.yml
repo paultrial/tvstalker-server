@@ -3,19 +3,16 @@ services:
     build: .
     container_name: tvstalker-api
     env_file:
-      - .env.docker
+      - path: .env
+        required: false
+      - path: .env.development
+        required: false
+    environment:
+      - NODE_ENV=development
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:4200,http://127.0.0.1:4200,http://192.168.10.150:8084,http://localhost:8084,http://127.0.0.1:8084}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:4200}
+      - COOKIE_SAMESITE=${COOKIE_SAMESITE:-lax}
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
     ports:
-      - "3000:3000"
-    depends_on:
-      - mongo
+      - "${PORT:-3000}:3000"
     restart: unless-stopped
-
-  mongo:
-    image: mongo:7
-    container_name: tvstalker-mongo
-    volumes:
-      - mongo_data:/data/db
-    restart: unless-stopped
-
-volumes:
-  mongo_data:

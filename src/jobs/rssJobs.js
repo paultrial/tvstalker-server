@@ -69,8 +69,8 @@ async function fetchFilelist() {
 function startRssJobs() {
   if (process.env.DISABLE_JOBS === 'true') return;
 
-  const rarbgCron = process.env.RARBG_CRON || '0 */6 * * *';
-  const filelistCron = process.env.FILELIST_CRON || '15 */6 * * *';
+  const rarbgCron = process.env.RARBG_CRON || '*/15 * * * *';
+  const filelistCron = process.env.FILELIST_CRON || '*/15 * * * *';
 
   schedule.scheduleJob(rarbgCron, fetchRarbg);
   fetchRarbg();

@@ -8,11 +8,8 @@ const { sendPasswordReset } = require('../utils/mailer');
 const router = express.Router();
 
 const IS_PROD = process.env.NODE_ENV === 'production';
-const COOKIE_SAMESITE = process.env.COOKIE_SAMESITE || (IS_PROD ? 'none' : 'lax');
-const COOKIE_SECURE =
-  typeof process.env.COOKIE_SECURE === 'string'
-    ? process.env.COOKIE_SECURE === 'true'
-    : IS_PROD;
+const COOKIE_SAMESITE = process.env.COOKIE_SAMESITE || 'lax';
+const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 
 function sanitizeUser(user) {
   const obj = user.toObject ? user.toObject() : { ...user };
@@ -115,7 +112,9 @@ router.post('/pass-recover', async (req, res) => {
     user.resetTokenExpiresAt = expiresAt;
     await user.save();
 
-    const baseUrl = process.env.FRONTEND_URL || 'http://localhost:4200';
+    const baseUrl =
+      process.env.FRONTEND_URL ||
+      (IS_PROD ? 'http://192.168.10.150:8084' : 'http://localhost:4200');
     const link = `${baseUrl}/pass-replace/${token}/${encodeURIComponent(user.email)}`;
 
     await sendPasswordReset({ to: user.email, username: user.username, link });
