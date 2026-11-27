@@ -27,7 +27,7 @@ async function refreshTvMaze() {
       await TvMazeShow.insertMany(chunk, { ordered: false });
     }
 
-    console.log('[jobs] tvMaze sync complete');
+    console.log('[jobs] tvMaze sync complete', " => ", all.length, ' items');
   } catch (err) {
     console.error('[jobs] tvMaze sync failed', err);
   }

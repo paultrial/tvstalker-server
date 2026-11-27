@@ -24,7 +24,7 @@ async function fetchRarbg() {
       );
     }
 
-    console.log('[jobs] RARBG sync complete');
+    console.log('[jobs] RARBG sync complete', " => ", items.length, ' items');
   } catch (err) {
     console.error('[jobs] RARBG sync failed', err);
   }
@@ -60,7 +60,7 @@ async function fetchFilelist() {
       );
     }
 
-    console.log('[jobs] Filelist sync complete');
+    console.log('[jobs] Filelist sync complete', " => ", items.length, ' items');
   } catch (err) {
     console.error('[jobs] Filelist sync failed', err);
   }
